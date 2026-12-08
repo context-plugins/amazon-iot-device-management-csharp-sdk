@@ -1,0 +1,33 @@
+using System.ComponentModel.DataAnnotations;
+using AmazonIotDeviceManagement.Models;
+
+namespace AmazonIotDeviceManagement.Requests.Authorizer;
+
+/// <summary>
+/// The inputs of the CreateAuthorizer operation.
+/// </summary>
+public sealed record CreateAuthorizerRequest
+{
+    /// <summary>
+    /// The authorizer name.
+    /// </summary>
+    [StringLength(128, MinimumLength = 1)]
+    [RegularExpression("[\\w=,@-]+")]
+    public required string AuthorizerName { get; init; }
+
+    public string? XAmzContentSha256 { get; init; }
+
+    public string? XAmzDate { get; init; }
+
+    public string? XAmzAlgorithm { get; init; }
+
+    public string? XAmzCredential { get; init; }
+
+    public string? XAmzSecurityToken { get; init; }
+
+    public string? XAmzSignature { get; init; }
+
+    public string? XAmzSignedHeaders { get; init; }
+
+    public required AuthorizerRequest Body { get; init; }
+}

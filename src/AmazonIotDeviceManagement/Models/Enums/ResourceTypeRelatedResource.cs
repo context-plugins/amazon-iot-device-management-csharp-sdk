@@ -1,0 +1,81 @@
+using System;
+using System.Text.Json.Serialization;
+using AmazonIotDeviceManagement.Core.Enum;
+
+namespace AmazonIotDeviceManagement.Models.Enums;
+
+/// <summary>
+/// The type of resource.
+/// </summary>
+[JsonConverter(typeof(StringEnumConverter<ResourceTypeRelatedResource>))]
+public sealed class ResourceTypeRelatedResource : OpenStringEnum<ResourceTypeRelatedResource>
+{
+    private ResourceTypeRelatedResource(string value) : base(value)
+    {
+    }
+
+    public static readonly ResourceTypeRelatedResource DeviceCertificate = new("DEVICE_CERTIFICATE");
+
+    public static readonly ResourceTypeRelatedResource CaCertificate = new("CA_CERTIFICATE");
+
+    public static readonly ResourceTypeRelatedResource IotPolicy = new("IOT_POLICY");
+
+    public static readonly ResourceTypeRelatedResource CognitoIdentityPool = new("COGNITO_IDENTITY_POOL");
+
+    public static readonly ResourceTypeRelatedResource ClientId = new("CLIENT_ID");
+
+    public static readonly ResourceTypeRelatedResource AccountSettings = new("ACCOUNT_SETTINGS");
+
+    public static readonly ResourceTypeRelatedResource RoleAlias = new("ROLE_ALIAS");
+
+    public static readonly ResourceTypeRelatedResource IamRole = new("IAM_ROLE");
+
+    public static readonly ResourceTypeRelatedResource IssuerCertificate = new("ISSUER_CERTIFICATE");
+
+    public TResult Match<TResult>(Func<TResult> onDeviceCertificate,
+        Func<TResult> onCaCertificate,
+        Func<TResult> onIotPolicy,
+        Func<TResult> onCognitoIdentityPool,
+        Func<TResult> onClientId,
+        Func<TResult> onAccountSettings,
+        Func<TResult> onRoleAlias,
+        Func<TResult> onIamRole,
+        Func<TResult> onIssuerCertificate,
+        Func<string, TResult> otherwise) =>
+        this switch
+        {
+            _ when this == DeviceCertificate => onDeviceCertificate(),
+            _ when this == CaCertificate => onCaCertificate(),
+            _ when this == IotPolicy => onIotPolicy(),
+            _ when this == CognitoIdentityPool => onCognitoIdentityPool(),
+            _ when this == ClientId => onClientId(),
+            _ when this == AccountSettings => onAccountSettings(),
+            _ when this == RoleAlias => onRoleAlias(),
+            _ when this == IamRole => onIamRole(),
+            _ when this == IssuerCertificate => onIssuerCertificate(),
+            _ => otherwise(Value)
+        };
+
+    public void Match(Action onDeviceCertificate,
+        Action onCaCertificate,
+        Action onIotPolicy,
+        Action onCognitoIdentityPool,
+        Action onClientId,
+        Action onAccountSettings,
+        Action onRoleAlias,
+        Action onIamRole,
+        Action onIssuerCertificate,
+        Action<string> otherwise)
+    {
+        if (this == DeviceCertificate) onDeviceCertificate();
+        else if (this == CaCertificate) onCaCertificate();
+        else if (this == IotPolicy) onIotPolicy();
+        else if (this == CognitoIdentityPool) onCognitoIdentityPool();
+        else if (this == ClientId) onClientId();
+        else if (this == AccountSettings) onAccountSettings();
+        else if (this == RoleAlias) onRoleAlias();
+        else if (this == IamRole) onIamRole();
+        else if (this == IssuerCertificate) onIssuerCertificate();
+        else otherwise(Value);
+    }
+}

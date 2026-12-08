@@ -1,0 +1,5 @@
+<Solution>
+    <Folder Name="/src/">
+        <Project Path="src/AmazonIotDeviceManagement/AmazonIotDeviceManagement.csproj" />
+    </Folder>
+</Solution>
